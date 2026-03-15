@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .option-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .option-card h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .option-card p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .emoji {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Support Services</h1>
+        <p class="subtitle">We're here to support you. Please select an option:</p>
+        
+        <div class="options">
+            <a href="/report" class="option-card">
+                <div class="emoji">📝</div>
+                <h2>Report</h2>
+                <p>Submit a report anonymously</p>
+            </a>
+            
+            <a href="/therapy" class="option-card">
+                <div class="emoji">💬</div>
+                <h2>Virtual Therapy</h2>
+                <p>Chat with our support assistant</p>
+            </a>
+            
+            <a href="/statistics" class="option-card">
+                <div class="emoji">📊</div>
+                <h2>Statistics</h2>
+                <p>View statistics and insights</p>
+            </a>
+            
+            <a href="/physical-help" class="option-card">
+                <div class="emoji">🏥</div>
+                <h2>Physical Help</h2>
+                <p>Get information about physical help resources</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

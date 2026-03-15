@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit a Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-cancel {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-cancel:hover {
+            background: #d0d0d0;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error-message {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Back to Main Menu</a>
+        
+        <h1>Submit a Report</h1>
+        <p class="subtitle">We appreciate you taking this important step. Your information will be handled with care and confidentiality.</p>
+
+        <div class="success-message" id="successMessage">
+            <strong>✅ Report Submitted Successfully!</strong>
+            <p>Your report has been received. Thank you for your courage in coming forward.</p>
+            <p><strong>Contact Information:</strong></p>
+            <ul>
+                <li>Hotline: 0800-HELP (0800-4357) - Available 24/7</li>
+                <li>Email: support@therapyservices.org</li>
+                <li>Emergency: 999</li>
+            </ul>
+            <p><strong>Remember:</strong> We also offer Virtual Therapy for ongoing support.</p>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            <strong>❌ Error</strong>
+            <p id="errorText">There was an error submitting your report. Please try again.</p>
+        </div>
+
+        <form id="reportForm">
+            <div class="form-group">
+                <label for="age_group">Age Group <span class="required">*</span></label>
+                <select id="age_group" name="age_group" required>
+                    <option value="">Select age group</option>
+                    <option value="Child">Child (0-12)</option>
+                    <option value="Teen">Teen (13-17)</option>
+                    <option value="Young Adult">Young Adult (18-25)</option>
+                    <option value="Adult">Adult (26-40)</option>
+                    <option value="Middle Age">Middle Age (41-60)</option>
+                    <option value="Senior">Senior (60+)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Select Campus You're In <span class="required">*</span></label>
+                <input type="text" id="location" name="location" placeholder="Select campus" required>
+            </div>
+
+            <div class="form-group">
+                <label for="course_program">Course or Program</label>
+                <input type="text" id="course_program" name="course_program" placeholder="What course or program are you doing?">
+            </div>
+
+            <div class="form-group">
+                <label for="type_of_abuse">Type of Abuse <span class="required">*</span></label>
+                <select id="type_of_abuse" name="type_of_abuse" required>
+                    <option value="">Select type</option>
+                    <option value="Physical">Physical</option>
+                    <option value="Emotional/Psychological">Emotional/Psychological</option>
+                    <option value="Sexual">Sexual</option>
+                    <option value="Financial">Financial</option>
+                    <option value="Verbal">Verbal</option>
+                    <option value="Domestic Violence">Domestic Violence</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="gender_of_perpetrator">Gender of Perpetrator</label>
+                <select id="gender_of_perpetrator" name="gender_of_perpetrator">
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="still_in_danger">Are you still in danger?</label>
+                <select id="still_in_danger" name="still_in_danger">
+                    <option value="">Select option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="Not sure">Not sure</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="relationship_with_perpetrator">Relationship with Perpetrator</label>
+                <select id="relationship_with_perpetrator" name="relationship_with_perpetrator">
+                    <option value="">Select relationship</option>
+                    <option value="Family member">Family member</option>
+                    <option value="Partner/Spouse">Partner/Spouse</option>
+                    <option value="Ex-partner/Ex-spouse">Ex-partner/Ex-spouse</option>
+                    <option value="Friend">Friend</option>
+                    <option value="Colleague">Colleague</option>
+                    <option value="Stranger">Stranger</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="what_happened">What Happened</label>
+                <textarea id="what_happened" name="what_happened" placeholder="You can share as much or as little detail as you're comfortable with"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="additional_info">Additional Information (Optional)</label>
+                <textarea id="additional_info" name="additional_info" placeholder="Is there anything else you'd like us to know?"></textarea>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-cancel" onclick="window.location.href='/'">Cancel</button>
+                <button type="submit" class="btn-submit">Submit Report</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('reportForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Remove empty optional fields
+            Object.keys(data).forEach(key => {
+                if (data[key] === '') {
+                    delete data[key];
+                }
+            });
+
+            try {
+                const response = await fetch('/api/report/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.getElementById('errorMessage').style.display = 'none';
+                    document.getElementById('reportForm').style.display = 'none';
+                } else {
+                    document.getElementById('errorMessage').style.display = 'block';
+                    document.getElementById('errorText').textContent = result.error || 'There was an error submitting your report.';
+                }
+            } catch (error) {
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('errorText').textContent = 'Network error. Please try again.';
+            }
+        });
+    </script>
+</body>
+</html>

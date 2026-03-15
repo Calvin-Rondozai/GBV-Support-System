@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .stats-section {
+            margin-bottom: 30px;
+        }
+
+        .stats-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 22px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
+        }
+
+        .stats-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .stats-list li {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .no-data {
+            color: #666;
+            font-style: italic;
+            padding: 20px;
+            text-align: center;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Back to Main Menu</a>
+        <h1>📊 Statistics Report</h1>
+
+        <div id="loading" class="loading">Loading statistics...</div>
+        <div id="statsContent" style="display: none;">
+            <div class="stats-section">
+                <h2>Age Groups</h2>
+                <ul class="stats-list" id="ageGroups"></ul>
+            </div>
+
+            <div class="stats-section">
+                <h2>Ratio of Abuse by Perpetrator Gender</h2>
+                <ul class="stats-list" id="genderRatio"></ul>
+            </div>
+
+            <div class="stats-section">
+                <h2>Violations by Male Perpetrators</h2>
+                <ul class="stats-list" id="maleViolations"></ul>
+            </div>
+
+            <div class="stats-section">
+                <h2>Violations by Female Perpetrators</h2>
+                <ul class="stats-list" id="femaleViolations"></ul>
+            </div>
+
+            <div class="stats-section">
+                <h2>Top 3 Violations</h2>
+                <ul class="stats-list" id="topViolations"></ul>
+            </div>
+
+            <div class="stats-section">
+                <h2>Top 3 Locations</h2>
+                <ul class="stats-list" id="topLocations"></ul>
+            </div>
+
+            <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                <p style="color: #666;">For detailed analytics and charts, please contact us at <strong>support@therapyservices.org</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadStatistics() {
+            try {
+                const response = await fetch('/api/statistics/public');
+                const data = await response.json();
+
+                if (data.error) {
+                    document.getElementById('loading').textContent = 'No statistics available yet.';
+                    return;
+                }
+
+                // Age Groups
+                const ageGroupsList = document.getElementById('ageGroups');
+                if (data.age_groups && Object.keys(data.age_groups).length > 0) {
+                    ageGroupsList.innerHTML = Object.entries(data.age_groups)
+                        .map(([group, count]) => {
+                            const total = Object.values(data.age_groups).reduce((a, b) => a + b, 0);
+                            const percentage = total > 0 ? ((count / total) * 100).toFixed(1) : 0;
+                            return `<li>${group}: ${percentage}%</li>`;
+                        })
+                        .join('');
+                } else {
+                    ageGroupsList.innerHTML = '<li class="no-data">No data available</li>';
+                }
+
+                // Gender Ratio
+                const genderRatioList = document.getElementById('genderRatio');
+                if (data.gender_ratio && Object.keys(data.gender_ratio).length > 0) {
+                    genderRatioList.innerHTML = Object.entries(data.gender_ratio)
+                        .map(([gender, percentage]) => `<li>${gender}: ${percentage}%</li>`)
+                        .join('');
+                } else {
+                    genderRatioList.innerHTML = '<li class="no-data">No data available</li>';
+                }
+
+                // Male Violations
+                const maleViolationsList = document.getElementById('maleViolations');
+                if (data.male_violations && data.male_violations.length > 0) {
+                    maleViolationsList.innerHTML = data.male_violations
+                        .map(v => `<li>${v}</li>`)
+                        .join('');
+                } else {
+                    maleViolationsList.innerHTML = '<li class="no-data">No data available</li>';
+                }
+
+                // Female Violations
+                const femaleViolationsList = document.getElementById('femaleViolations');
+                if (data.female_violations && data.female_violations.length > 0) {
+                    femaleViolationsList.innerHTML = data.female_violations
+                        .map(v => `<li>${v}</li>`)
+                        .join('');
+                } else {
+                    femaleViolationsList.innerHTML = '<li class="no-data">No data available</li>';
+                }
+
+                // Top Violations
+                const topViolationsList = document.getElementById('topViolations');
+                if (data.top_violations && data.top_violations.length > 0) {
+                    topViolationsList.innerHTML = data.top_violations
+                        .map(v => `<li>${v}</li>`)
+                        .join('');
+                } else {
+                    topViolationsList.innerHTML = '<li class="no-data">No data available</li>';
+                }
+
+                // Top Locations
+                const topLocationsList = document.getElementById('topLocations');
+                if (data.top_locations && data.top_locations.length > 0) {
+                    topLocationsList.innerHTML = data.top_locations
+                        .map(l => `<li>${l}</li>`)
+                        .join('');
+                } else {
+                    topLocationsList.innerHTML = '<li class="no-data">No data available</li>';
+                }
+
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('statsContent').style.display = 'block';
+            } catch (error) {
+                document.getElementById('loading').textContent = 'Error loading statistics. Please try again later.';
+                console.error('Error:', error);
+            }
+        }
+
+        loadStatistics();
+    </script>
+</body>
+</html>
